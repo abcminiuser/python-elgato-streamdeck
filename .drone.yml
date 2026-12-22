@@ -27,6 +27,7 @@ steps:
   commands:
   - pip install pyrefly
   - pip install -r requirements.txt
+  - pip install -r requirements-network.txt
   - pyrefly check
 
 - name: Tests
