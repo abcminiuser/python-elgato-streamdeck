@@ -1,3 +1,6 @@
+Version 0.11.0
+	- Added support for the Elgato Network Dock (network bridge for existing StreamDeck devices).
+
 Version 0.10.0:
 	- Add support for the StreamDeck Studio.
 	- Added support for the StreamDeck Mini (Discord edition).
@@ -6,7 +9,6 @@ Version 0.10.0:
 	- Added additional and fixed existing Python type hints.
 	- Fix error in animated deck example, when the example is closed.
 	- Fix Dummy Streamdeck backend when calling `read_feature()`.
-
 	- Fixed missing retrieval of installed asyncio callbacks, which were causing exceptions raised in the callback to be silently discarded.
 
 Version 0.9.8:

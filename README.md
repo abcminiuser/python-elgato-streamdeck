@@ -26,6 +26,7 @@ variants:
 * StreamDeck 6 Key, 15 Key and 32 Key Modules
 * StreamDeck Mini
 * StreamDeck Neo
+* StreamDeck Network Dock
 * StreamDeck Original
 * StreamDeck Pedal
 * StreamDeck Plus
@@ -71,6 +72,7 @@ development and maintenance of this library:
 - [brimston3](https://github.com/brimston3)
 - [BS-Tek](https://github.com/BS-Tek)
 - [Core447](https://github.com/Core447)
+- [cydanil](https://github.com/cydanil)
 - [dirkk0](https://github.com/dirkk0)
 - [dnahmanpix](https://github.com/dnahmanpix)
 - [dodgyrabbit](https://github.com/dodgyrabbit)

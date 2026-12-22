@@ -18,3 +18,12 @@ Transport (Abstract Base)
 .. automodule:: StreamDeck.Transport.LibUSBHIDAPI
    :members:
    :show-inheritance:
+
+
+=================================
+'Network' Library Transport
+=================================
+
+.. automodule:: StreamDeck.Transport.Network
+   :members:
+   :show-inheritance:
