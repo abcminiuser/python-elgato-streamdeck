@@ -97,7 +97,7 @@ class Network(Transport):
 
         class Connection:
             """Single TCP connection to the dock.
-            
+
             A new instance is created on every open(), such that other
             connections do not affect one another.
             """
@@ -232,7 +232,7 @@ class Network(Transport):
             self._send(self._open_connection(), payload, Network.Protocol.OP_WRITE)
             return len(payload)
 
-        def read(self, length):  # pyright: ignore[reportIncompatibleMethodOverride]
+        def read(self, length):
             # As with USB, returns None when no report is waiting.
             with self.mutex:
                 connection = self.connection

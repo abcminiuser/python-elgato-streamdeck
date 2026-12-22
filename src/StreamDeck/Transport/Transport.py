@@ -140,7 +140,7 @@ class Transport(ABC):
             """
 
         @abstractmethod
-        def read(self, length: int) -> bytes:
+        def read(self, length: int) -> bytes | None:
             """
             Performs a blocking read of a HID In report from the open HID device.
 
