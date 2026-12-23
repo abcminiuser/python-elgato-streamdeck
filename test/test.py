@@ -16,6 +16,7 @@ from PIL import ImageDraw
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "../src"))
 from StreamDeck.DeviceManager import DeviceManager
+from StreamDeck.Devices.StreamDeckPedal import StreamDeckPedal
 from StreamDeck.ImageHelpers import PILHelper
 
 logger = logging.getLogger(__name__)
@@ -83,6 +84,28 @@ def test_basic_apis(deck):
         deck.close()
 
 
+def test_pedal_apis(deck):
+    if not isinstance(deck, StreamDeckPedal):
+        return
+
+    with deck:
+        deck.open()
+
+        deck.set_led_color(0x11, 0x22, 0x33)
+        deck.set_led_color(0, 0, 0)
+        deck.set_sensitivity(20)
+        for pedal in range(deck.key_count()):
+            deck.set_sensitivity(50, pedal)
+
+        try:
+            deck.set_sensitivity(50, deck.key_count())
+            raise AssertionError("Invalid pedal index was accepted.")
+        except IndexError:
+            pass
+
+        deck.close()
+
+
 def test_key_pattern(deck):
     if not deck.is_visual():
         return
@@ -127,6 +150,7 @@ if __name__ == "__main__":
         "PIL Helpers": test_pil_helpers,
         "Basic APIs": test_basic_apis,
         "Key Pattern": test_key_pattern,
+        "Pedal APIs": test_pedal_apis,
     }
 
     test_runners = tests

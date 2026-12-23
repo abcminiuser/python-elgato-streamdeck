@@ -14,6 +14,7 @@
 import threading
 
 from StreamDeck.DeviceManager import DeviceManager
+from StreamDeck.Devices.StreamDeckPedal import StreamDeckPedal
 from StreamDeck.Transport.Transport import TransportError
 
 
@@ -32,6 +33,12 @@ if __name__ == "__main__":
         print(
             f"Opened '{deck.deck_type()}' device (serial number: '{deck.get_serial_number()}', fw: '{deck.get_firmware_version()}')"
         )
+
+        # The pedal has an LED and an adjustable actuation point per pedal.
+        if isinstance(deck, StreamDeckPedal):
+            print(f"Current sensitivity (left, middle, right): {deck.get_sensitivity()}")
+            deck.set_led_color(0, 0, 255)
+            deck.set_sensitivity(20)
 
         # Register callback function for when a key state changes.
         deck.set_key_callback(key_change_callback)
